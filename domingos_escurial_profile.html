@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#090d14" />
+  <title>Domingos Escurial | Developer Profile</title>
+  <style>
+    :root {
+      --bg: #090d14;
+      --panel: #111923;
+      --panel-2: #0d141d;
+      --text: #edf4ff;
+      --muted: #9aa9bd;
+      --line: rgba(178, 199, 220, .18);
+      --cyan: #48e5df;
+      --purple: #a78bfa;
+      --glow: 0 0 24px rgba(72,229,223,.18), 0 0 38px rgba(167,139,250,.10);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--text);
+      background: radial-gradient(ellipse at 15% 0%, rgba(72,229,223,.10), transparent 32%),
+                  radial-gradient(ellipse at 95% 20%, rgba(167,139,250,.11), transparent 30%), var(--bg);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.65;
+    }
+    .wrap { width: min(960px, calc(100% - 36px)); margin: auto; }
+    header { padding: 58px 0 34px; text-align: center; }
+    .avatar {
+      width: 112px; height: 112px; margin: 0 auto 20px; border-radius: 50%;
+      display: grid; place-items: center; font-size: 38px; font-weight: 800;
+      color: #071116; background: linear-gradient(135deg, var(--cyan), var(--purple));
+      box-shadow: var(--glow); border: 4px solid rgba(255,255,255,.12);
+    }
+    .eyebrow { color: var(--cyan); letter-spacing: .22em; text-transform: uppercase; font-size: 11px; font-weight: 800; }
+    h1 { margin: 8px 0 4px; font-size: clamp(34px, 7vw, 58px); line-height: 1.1; letter-spacing: -.04em; }
+    .gradient { background: linear-gradient(90deg, var(--cyan), #c4b5fd); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .subtitle { color: var(--muted); margin: 12px auto 22px; max-width: 560px; }
+    .actions { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
+    .btn { text-decoration: none; color: var(--text); border: 1px solid var(--line); padding: 9px 17px; border-radius: 999px; font-weight: 700; font-size: 14px; transition: .2s; }
+    .btn.primary { color: #061316; border: 0; background: linear-gradient(100deg, var(--cyan), #b8a4ff); }
+    .btn:hover { transform: translateY(-3px); box-shadow: var(--glow); }
+    section { padding: 28px 0; border-top: 1px solid var(--line); }
+    .section-title { display: flex; align-items: center; gap: 11px; font-size: clamp(22px, 4vw, 30px); margin: 0 0 22px; }
+    .section-title .icon { color: var(--cyan); }
+    .card { background: linear-gradient(145deg, rgba(20,30,43,.94), rgba(11,17,26,.96)); border: 1px solid var(--line); border-radius: 18px; padding: 22px; box-shadow: 0 12px 40px rgba(0,0,0,.18); }
+    .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .stat { text-align: center; padding: 22px 12px; }
+    .stat strong { display: block; font-size: clamp(25px, 5vw, 36px); line-height: 1.2; color: var(--cyan); }
+    .stat span { color: var(--muted); font-size: 13px; }
+    .stat small { display: block; color: #73849a; margin-top: 8px; font-size: 11px; }
+    .profile-card { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 18px; }
+    .profile-card h3 { margin: 0 0 13px; font-size: 17px; }
+    .metric { display: flex; justify-content: space-between; gap: 20px; color: var(--muted); padding: 4px 0; }
+    .metric b { color: var(--text); }
+    .grade { width: 86px; height: 86px; border-radius: 50%; border: 6px solid var(--cyan); display: grid; place-items: center; font-size: 29px; font-weight: 800; box-shadow: var(--glow); }
+    .contrib { margin-top: 14px; overflow: hidden; }
+    .grid { display: grid; grid-template-columns: repeat(26, 1fr); gap: 4px; }
+    .cell { aspect-ratio: 1; border-radius: 2px; background: #26313d; }
+    .cell:nth-child(7n), .cell:nth-child(11n) { background: #365a61; }
+    .cell:nth-child(13n), .cell:nth-child(17n) { background: #318d8a; }
+    .cell:nth-child(19n), .cell:nth-child(29n) { background: #48e5df; }
+    .cell:nth-child(31n) { background: #a78bfa; }
+    .legend { color: var(--muted); font-size: 11px; text-align: right; margin-top: 9px; }
+    .about-list { margin: 0; padding-left: 22px; }
+    .about-list li { padding: 5px 0; }
+    .about-list b { color: var(--cyan); }
+    .tags { display: flex; flex-wrap: wrap; gap: 9px; }
+    .tag { border: 1px solid rgba(72,229,223,.25); background: rgba(72,229,223,.07); color: #c7fffb; padding: 7px 12px; border-radius: 999px; font-size: 13px; }
+    footer { text-align: center; color: #718096; padding: 30px 0 42px; font-size: 13px; }
+    footer span { color: var(--purple); }
+    @media (max-width: 620px) {
+      header { padding-top: 42px; }
+      .stats-grid { grid-template-columns: 1fr; }
+      .profile-card { grid-template-columns: 1fr; }
+      .grade { display: none; }
+      .card { padding: 18px; }
+      .grid { gap: 3px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header>
+      <div class="avatar" aria-label="Domingos Escurial initials">DE</div>
+      <div class="eyebrow">Welcome to my profile</div>
+      <h1>DOMINGOS <span class="gradient">ESCURIAL</span></h1>
+      <p class="subtitle">Aspiring Developer · Technology Enthusiast · Always Learning</p>
+      <div class="actions">
+        <!-- Ganti # dengan link GitHub atau media sosial milikmu -->
+        <a class="btn primary" href="https://github.com/" target="_blank" rel="noopener">Visit GitHub ↗</a>
+        <a class="btn" href="#about">About Me ↓</a>
+      </div>
+    </header>
+
+    <section id="stats">
+      <h2 class="section-title"><span class="icon">⌁</span> GitHub Stats</h2>
+      <div class="card profile-card">
+        <div>
+          <h3>Domingos Escurial's GitHub Stats</h3>
+          <div class="metric"><span>☆ &nbsp; Total Stars Earned</span><b>—</b></div>
+          <div class="metric"><span>◷ &nbsp; Total Commits</span><b>—</b></div>
+          <div class="metric"><span>⑂ &nbsp; Total Pull Requests</span><b>—</b></div>
+          <div class="metric"><span>ⓘ &nbsp; Total Issues</span><b>—</b></div>
+          <div class="metric"><span>▣ &nbsp; Contributions</span><b>—</b></div>
+        </div>
+        <div class="grade">DE</div>
+      </div>
+      <div class="stats-grid" style="margin-top:14px">
+        <div class="card stat"><strong>—</strong><span>Total Contributions</span><small>Connect your GitHub username</small></div>
+        <div class="card stat"><strong>—</strong><span>Current Streak</span><small>Live data not connected</small></div>
+        <div class="card stat"><strong>—</strong><span>Longest Streak</span><small>Live data not connected</small></div>
+      </div>
+      <div class="card contrib" aria-label="Decorative contribution grid">
+        <div class="grid" id="contributions"></div>
+        <div class="legend">Contribution-style decoration · turquoise & purple</div>
+      </div>
+    </section>
+
+    <section id="about">
+      <h2 class="section-title"><span class="icon">⌁</span> About Me</h2>
+      <div class="card">
+        <ul class="about-list">
+          <li><b>Role:</b> Aspiring Front-End Developer</li>
+          <li><b>Learning:</b> HTML, CSS, JavaScript, Python & Java</li>
+          <li><b>Interests:</b> Web development, Linux, technology & gaming</li>
+          <li><b>Goal:</b> Build creative, useful and modern digital experiences</li>
+          <li><b>Style:</b> Dark mode, turquoise and purple neon glow</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="skills">
+      <h2 class="section-title"><span class="icon">⌁</span> Skills & Interests</h2>
+      <div class="card">
+        <div class="tags">
+          <span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span>
+          <span class="tag">Python</span><span class="tag">Java</span><span class="tag">Linux</span>
+          <span class="tag">Web Design</span><span class="tag">Mobile Legends</span>
+        </div>
+      </div>
+    </section>
+
+    <footer>Designed with <span>♥</span> by <b>Domingos Escurial</b> · 2026</footer>
+  </main>
+  <script>
+    // Membuat kotak dekoratif seperti grafik kontribusi GitHub.
+    const grid = document.getElementById('contributions');
+    for (let i = 0; i < 182; i++) {
+      const cell = document.createElement('span');
+      cell.className = 'cell';
+      grid.appendChild(cell);
+    }
+  </script>
+</body>
+</html>
